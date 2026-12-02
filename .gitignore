@@ -4,3 +4,4 @@ storage/
 rclone/*
 !rclone/README.md
 !rclone/rclone.conf.example
+files/PaperlessNg.json

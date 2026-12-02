@@ -29,7 +29,7 @@ docker compose --env-file .env --env-file .env.production up -d --build
 docker compose --env-file .env --env-file .env.production stop
 ```
 
-`start` builds the backup image and starts the services selected by `COMPOSE_PROFILES` in `.env.production`. The example enables `ai` and `backup`. Before that, it requires `POSTGRES_PASSWORD` and `PAPERLESS_SECRET_KEY`. A value already set in the shell wins, then `.env.production`, then `.env`. Empty values and the example placeholders are rejected. `stop` stops those containers and leaves them in place.
+`start` builds the backup image and starts the services selected by `COMPOSE_PROFILES` in `.env.production`. The example enables `ai` and `backup`. Before that, it requires `POSTGRES_PASSWORD` and `PAPERLESS_SECRET_KEY`. A value already set in the shell wins, then `.env.production`, then `.env`. Empty values and the example placeholders are rejected. It also checks that `BIND_ADDRESS`:`PAPERLESS_PORT` can be bound, and `BIND_ADDRESS`:`AI_PORT` when the `ai` profile is enabled. A port this stack already publishes is accepted, so `./stack.sh start` can be run again. `stop` stops those containers and leaves them in place.
 
 Log in to Paperless with the admin user from `.env`. Run `./init.sh` again after the stack is already up to repeat the readiness checks and reconnect Paperless-AI.
 

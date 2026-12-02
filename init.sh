@@ -179,6 +179,7 @@ if ! command -v openssl >/dev/null 2>&1; then
 fi
 
 ensure_accounts
+./stack.sh check-ports
 compose up -d
 
 wait_until PostgreSQL db_ready
